@@ -1,0 +1,35 @@
+# ═══════════════════════════════════════════════════════════════════
+# CodePulse Nexus — Dev Override Configuration
+# ═══════════════════════════════════════════════════════════════════
+# Mounts source directories for hot-reload during development.
+# Usage: docker compose -f docker-compose.yml -f docker-compose.override.yml up -d
+# ═══════════════════════════════════════════════════════════════════
+
+services:
+
+  auth-service:
+    volumes:
+      - ./backend/auth-service/src:/build/auth-service/src:ro
+
+  core-service:
+    volumes:
+      - ./backend/core-service/src:/build/core-service/src:ro
+
+  notification-service:
+    volumes:
+      - ./backend/notification-service/src:/build/notification-service/src:ro
+
+  reporting-service:
+    volumes:
+      - ./backend/reporting-service/src:/build/reporting-service/src:ro
+
+  ai-gateway:
+    volumes:
+      - ./backend/ai-gateway/src:/build/ai-gateway/src:ro
+      - ./backend/common/src:/build/common/src:ro
+
+  ai-service:
+    volumes:
+      - ./ai-service/app:/app/app:ro
+      - ./ai-service/tests:/app/tests:ro
+    command: uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload

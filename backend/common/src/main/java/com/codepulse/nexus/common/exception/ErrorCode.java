@@ -1,0 +1,15 @@
+package com.codepulse.nexus.common.exception;
+
+public enum ErrorCode {
+
+    RESOURCE_NOT_FOUND,
+    DUPLICATE_RESOURCE,
+    VALIDATION_ERROR,
+    UNAUTHORIZED,
+    FORBIDDEN,
+    INTERNAL_ERROR,
+    INVALID_STATE_TRANSITION,
+    DEPENDENCY_VIOLATION,
+    RATE_LIMIT_EXCEEDED,
+    EXTERNAL_SERVICE_ERROR
+}
