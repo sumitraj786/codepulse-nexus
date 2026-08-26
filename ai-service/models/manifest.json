@@ -1,0 +1,32 @@
+{
+  "task_delay": {
+    "class_order": [
+      "0",
+      "1"
+    ],
+    "data_source": "synthetic",
+    "features": [
+      "story_points",
+      "dependencies_count",
+      "blocked",
+      "assignee_workload",
+      "code_cyclomatic_complexity",
+      "task_age_days",
+      "priority",
+      "review_comment_count",
+      "pr_cycle_time_hours",
+      "sprint_day_of_cycle"
+    ],
+    "file": "task_delay_ml-v2.joblib",
+    "label_rules": "v1",
+    "metrics": {
+      "accuracy": 0.696,
+      "f1": 0.8109,
+      "precision": 0.7181,
+      "recall": 0.9314,
+      "roc_auc": 0.6922
+    },
+    "trained_at": "2026-08-12T18:40:33.124520+00:00",
+    "version": "ml-v2"
+  }
+}

@@ -1,0 +1,22 @@
+spring:
+  main:
+    allow-bean-definition-overriding: true
+
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+
+  cache:
+    type: redis
+    redis:
+      time-to-live: 5m
+
+jwt:
+  public-key: NWI4ZDIzZTQtM2JhYy00YzVhLWIyZjAtOGQ3ZjFhM2I0YzFhN2M5ZDE2ZjgtOTg3Ni00NTYzLWI3ODktMDEyMzQ1Njc4OWFi
+
+ai:
+  fastapi:
+    base-url: http://localhost:${mock.server.port:8000}
+    connect-timeout: 5000
+    read-timeout: 10000
