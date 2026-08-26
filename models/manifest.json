@@ -1,0 +1,102 @@
+{
+  "burnout": {
+    "class_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "data_source": "synthetic",
+    "features": [
+      "workload_percentage",
+      "active_tasks",
+      "overdue_tasks",
+      "consecutive_sprints",
+      "avg_review_comments",
+      "avg_pr_cycle_time",
+      "task_completion_rate_3m"
+    ],
+    "file": "burnout_ml-v2.joblib",
+    "label_rules": "v1",
+    "metrics": {
+      "accuracy": 0.7708,
+      "high_f1": 0.6667,
+      "high_precision": 0.72,
+      "high_recall": 0.6207,
+      "macro_f1": 0.7386,
+      "roc_auc_ovr": 0.8860204615452685,
+      "weighted_f1": 0.7689
+    },
+    "trained_at": "2026-08-12T18:39:00.086321+00:00",
+    "version": "ml-v2"
+  },
+  "sprint_risk": {
+    "class_order": [
+      "low",
+      "medium",
+      "high"
+    ],
+    "data_source": "synthetic",
+    "features": [
+      "sprint_completion",
+      "review_delay_days",
+      "blocked_tasks",
+      "workload_percentage",
+      "overdue_tasks",
+      "velocity_ratio",
+      "sprint_days_elapsed_ratio",
+      "team_size",
+      "story_points_total",
+      "open_task_ratio"
+    ],
+    "file": "sprint_risk_ml-v2.joblib",
+    "label_rules": "v1",
+    "metrics": {
+      "accuracy": 0.7867,
+      "delay": {
+        "accuracy": 0.61,
+        "f1": 0.7406,
+        "precision": 0.6734,
+        "recall": 0.8227,
+        "roc_auc": 0.5663
+      },
+      "high_f1": 0.0,
+      "high_precision": 0.0,
+      "high_recall": 0.0,
+      "macro_f1": 0.411,
+      "roc_auc_ovr": 0.0,
+      "weighted_f1": 0.7886
+    },
+    "trained_at": "2026-08-12T18:38:57.469373+00:00",
+    "version": "ml-v2"
+  },
+  "task_delay": {
+    "class_order": [
+      "0",
+      "1"
+    ],
+    "data_source": "synthetic",
+    "features": [
+      "story_points",
+      "dependencies_count",
+      "blocked",
+      "assignee_workload",
+      "code_cyclomatic_complexity",
+      "task_age_days",
+      "priority",
+      "review_comment_count",
+      "pr_cycle_time_hours",
+      "sprint_day_of_cycle"
+    ],
+    "file": "task_delay_ml-v2.joblib",
+    "label_rules": "v1",
+    "metrics": {
+      "accuracy": 0.616,
+      "f1": 0.7117,
+      "precision": 0.6583,
+      "recall": 0.7745,
+      "roc_auc": 0.6458
+    },
+    "trained_at": "2026-08-12T18:38:59.534907+00:00",
+    "version": "ml-v2"
+  }
+}

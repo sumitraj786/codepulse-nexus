@@ -1,0 +1,22 @@
+{
+  "classes": [
+    "low",
+    "medium",
+    "high"
+  ],
+  "data_source": "synthetic",
+  "kind": "burnout",
+  "metrics": {
+    "accuracy": 0.7708,
+    "high_f1": 0.6667,
+    "high_precision": 0.72,
+    "high_recall": 0.6207,
+    "macro_f1": 0.7386,
+    "roc_auc_ovr": 0.8860204615452685,
+    "weighted_f1": 0.7689
+  },
+  "n_features": 7,
+  "n_samples": 1200,
+  "trained_at": "2026-08-12T18:39:00.086321+00:00",
+  "version": "ml-v2"
+}

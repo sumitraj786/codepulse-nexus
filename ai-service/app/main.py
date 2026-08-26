@@ -1,3 +1,4 @@
+import logging
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
@@ -8,10 +9,31 @@ from app.core.config import settings
 from app.core.exceptions import PredictionError, ModelNotReadyError, InvalidInputError, TrainingError
 from app.models.response import ErrorResponse
 
+logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    # Phase 2: load ML models here
+    # Phase 2: load ML models once at startup when ML mode is enabled.
+    # Missing/corrupt models do NOT crash the service: the dependency
+    # factory degrades to the Phase 1 rule engine (plan §11).
+    if settings.model_class == "ml":
+        from app.ml.registry import load_registry, set_registry
+
+        registry = load_registry(settings.model_dir)
+        set_registry(registry)
+        if registry.available:
+            logger.info(
+                "ML mode: loaded models %s (unavailable: %s)",
+                sorted(registry.available), sorted(registry.unavailable) or "none",
+            )
+        else:
+            logger.warning(
+                "ML mode requested but NO models loaded from '%s'; "
+                "falling back to rule engines", settings.model_dir,
+            )
+    else:
+        logger.info("Rule mode: Phase 1 engines active")
     yield
 
 

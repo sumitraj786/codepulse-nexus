@@ -26,6 +26,7 @@ class SprintRiskResponse(BaseModel):
     risk_level: str
     factors: dict[str, Any] = Field(default_factory=dict)
     recommended_action: Optional[str] = None
+    model_version: str = "rule-v1"
     predicted_at: datetime = Field(default_factory=_utc_now)
 
 
@@ -35,6 +36,7 @@ class BurnoutResponse(BaseModel):
     burnout_level: str
     factors: dict[str, Any] = Field(default_factory=dict)
     recommended_action: Optional[str] = None
+    model_version: str = "rule-v1"
     predicted_at: datetime = Field(default_factory=_utc_now)
 
 

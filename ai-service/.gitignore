@@ -1,0 +1,14 @@
+# Phase 2 — ML artifacts (regenerable via `python scripts/train.py`)
+models/*.joblib
+models/reports/
+data/synthetic/*.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/

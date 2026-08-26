@@ -1,0 +1,2 @@
+# Models live here after `python scripts/train.py --model-dir models`
+# Artifacts (*.joblib + reports/) are gitignored — regenerate them locally.
